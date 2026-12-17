@@ -1,0 +1,7 @@
+{
+  "name": "kawaraban",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "react-vite"
+}

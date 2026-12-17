@@ -1,0 +1,48 @@
+name = "kawaraban"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+workers_dev = false
+preview_urls = false
+
+# The custom domain kawaraban.onara.boo is managed by Terraform, not here.
+
+[assets]
+directory = "../dist"
+not_found_handling = "single-page-application"
+run_worker_first = ["/api/*"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "kawaraban"
+database_id = "1016dd8e-7caa-4462-928a-39d87e47e61a"
+migrations_dir = "migrations"
+
+[[queues.producers]]
+binding = "FETCH_QUEUE"
+queue = "kawaraban-fetch"
+
+[[queues.consumers]]
+queue = "kawaraban-fetch"
+max_batch_size = 10
+max_batch_timeout = 5
+# One consumer invocation at a time, so a host never sees two parallel fetches.
+max_concurrency = 1
+max_retries = 3
+dead_letter_queue = "kawaraban-fetch-dlq"
+
+[triggers]
+crons = ["*/5 * * * *"]
+
+[limits]
+cpu_ms = 30000
+
+[observability]
+enabled = true
+
+[vars]
+API_AUDIENCE = "https://kawaraban.onara.boo/api"
+ZEROWORD_ISSUER = "https://id.zeroword.smartcrab.ai/e/env_4nda6yb7i4o6b4rjftdfbk7dpl2v42zc"
+WEB_CLIENT_ID = "cli_nsdxk4pj3x4aowhrcf3xulx2noq2wahr"
+NATIVE_CLIENT_ID = "cli_oprwmb4cbb37zhpk2zyqyrtbk42lefrk"
+# Comma-separated Zeroword subjects allowed to use the API. Empty denies everyone.
+ALLOWED_SUBJECTS = ""
