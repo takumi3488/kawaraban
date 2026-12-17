@@ -16,7 +16,7 @@
     "test:unit": "vitest run",
     "test:unit:watch": "vitest",
     "test:e2e": "playwright test",
-    "test:quint": "quint test spec/kawaraban.qnt --main=rssreader && quint run spec/kawaraban.qnt --main=rssreader --init=init --step=step_ --invariant=all_ --max-steps=30 --max-samples=5000 --seed=0x5a"
+    "test:quint": "quint test spec/kawaraban.qnt --main=rssreader --backend=typescript && quint run spec/kawaraban.qnt --backend=typescript --main=rssreader --init=init --step=step_ --invariant=all_ --max-steps=30 --max-samples=5000 --seed=0x5a"
   },
   "dependencies": {
     "@capacitor/app": "9.0.2",
