@@ -23,32 +23,34 @@ jobs:
         with:
           persist-credentials: false
 
+      # Vite, Wrangler, and Vitest (Worker tests) still run on Node.js.
       - name: Setup Node.js
         uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7
         with:
           node-version: 26
-          cache: npm
-          cache-dependency-path: |
-            package-lock.json
-            worker/package-lock.json
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
+        with:
+          bun-version: 1.5.0
 
       - name: Install dependencies
         run: |
-          npm ci
-          npm ci --prefix worker
+          bun install --frozen-lockfile
+          bun install --frozen-lockfile --cwd worker
 
       - name: Test
         run: |
-          npm run test:unit
-          npm run build
-          npm test --prefix worker
+          bun run test:unit
+          bun run build
+          bun run --cwd worker test
 
       - name: Apply D1 migrations
         working-directory: worker
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: npx wrangler d1 migrations apply DB --remote
+        run: bunx wrangler d1 migrations apply DB --remote
 
       # ALLOWED_SUBJECTS is a repository variable so access can change without a commit.
       - name: Deploy the Worker
@@ -57,4 +59,4 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           ALLOWED_SUBJECTS: ${{ vars.KAWARABAN_ALLOWED_SUBJECTS }}
-        run: npx wrangler deploy --var "ALLOWED_SUBJECTS:$ALLOWED_SUBJECTS"
+        run: bunx wrangler deploy --var "ALLOWED_SUBJECTS:$ALLOWED_SUBJECTS"

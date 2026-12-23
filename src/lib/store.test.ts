@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'vitest';
+import { describe, expect, test } from 'bun:test';
 
 import { applySync, emptyState, isUnread, recordReads, type Entry, type SyncPage } from './store';
 

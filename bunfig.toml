@@ -1,0 +1,11 @@
+[fmt]
+printWidth = 120
+singleQuote = true
+# Only TypeScript is formatted.
+ignorePatterns = ["*", "!*/", "!**/*.ts", "!**/*.tsx", "android/", "ios/", "worker/src/worker-configuration.d.ts"]
+
+[test]
+environment = "jsdom"
+preload = ["./src/setupTests.ts"]
+# e2e/ is run by Playwright, worker/ by Vitest in workerd.
+pathIgnorePatterns = ["e2e/**", "worker/**"]
