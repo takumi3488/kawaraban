@@ -34,30 +34,30 @@ An RSS reader for the web and mobile. Subscribe to feeds, read new entries, and 
 
 ## Development
 
-Requires Node.js 22.12 or later.
+Requires Bun 1.5 or later and Node.js 22.12 or later (Vite, Wrangler, and the Worker tests run on Node.js).
 
 ```sh
-npm install
-npm install --prefix worker
-npm run lint
-npm run test:unit
-npm run build              # the Worker serves dist/
-npm test --prefix worker   # Worker tests in workerd with a local D1
-npm run test:quint
+bun install
+bun install --cwd worker
+bun run lint                # bun lint, bun check for e2e/, bun fmt --check
+bun run test:unit           # bun test
+bun run build               # bun check, then Vite; the Worker serves dist/
+bun run --cwd worker test   # Worker tests in workerd with a local D1 (Vitest)
+bun run test:quint
 ```
 
-Run the Worker locally with `npm run dev --prefix worker` after `npx wrangler d1 migrations apply DB --local` in `worker/`.
+Run the Worker locally with `bun run --cwd worker dev` after `bunx wrangler d1 migrations apply DB --local` in `worker/`.
 
 ## iOS
 
 ```sh
-npm run build && npx cap sync ios
-npx cap run ios
+bun run build && bunx cap sync ios
+bunx cap run ios
 ```
 
 Sign-in opens the system browser and returns through `com.takumi3488.kawaraban://oauth/callback`. Tokens are kept with `@capacitor/preferences` (UserDefaults on iOS), not the Keychain.
 
-Android is not set up yet. `npx cap add android` creates it from the same web build; the OAuth callback then needs an intent filter for the scheme above.
+Android is not set up yet. `bunx cap add android` creates it from the same web build; the OAuth callback then needs an intent filter for the scheme above.
 
 ## Deployment
 

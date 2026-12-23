@@ -1,10 +1,17 @@
-// Adds jest-dom's DOM matchers (toBeInTheDocument, toHaveTextContent, ...) to Vitest's expect.
-import '@testing-library/jest-dom/vitest';
 import 'fake-indexeddb/auto';
+import * as matchers from '@testing-library/jest-dom/matchers';
+import type { TestingLibraryMatchers } from '@testing-library/jest-dom/matchers';
 import { cleanup } from '@testing-library/react';
-import { afterEach } from 'vitest';
+import { afterEach, expect } from 'bun:test';
 
-// Testing Library only cleans up automatically when Vitest globals are enabled.
+declare module 'bun:test' {
+  // eslint-disable-next-line @typescript-eslint/no-empty-object-type
+  interface Matchers<T> extends TestingLibraryMatchers<unknown, T> {}
+}
+
+// Adds jest-dom's DOM matchers (toBeInTheDocument, toHaveTextContent, ...) to Bun's expect.
+expect.extend(matchers);
+
 afterEach(() => {
   cleanup();
 });

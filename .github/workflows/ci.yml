@@ -17,38 +17,40 @@ jobs:
         with:
           persist-credentials: false
 
+      # Vite, Wrangler, Vitest (Worker tests), and Quint still run on Node.js.
       - name: Setup Node.js
         uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7
         with:
           node-version: 26
-          cache: npm
-          cache-dependency-path: |
-            package-lock.json
-            worker/package-lock.json
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
+        with:
+          bun-version: 1.5.0
 
       - name: Install dependencies
         run: |
-          npm ci
-          npm ci --prefix worker
+          bun install --frozen-lockfile
+          bun install --frozen-lockfile --cwd worker
 
       - name: Lint
-        run: npm run lint
+        run: bun run lint
 
       - name: Run web unit tests
-        run: npm run test:unit
+        run: bun run test:unit
 
       # The Worker serves dist/ as static assets, so build before its tests.
       - name: Build web assets
-        run: npm run build
+        run: bun run build
 
       - name: Typecheck the Worker
-        run: npm run typecheck --prefix worker
+        run: bun run --cwd worker typecheck
 
       - name: Run Worker tests
-        run: npm test --prefix worker
+        run: bun run --cwd worker test
 
       - name: Check the Quint model
-        run: npm run test:quint
+        run: bun run test:quint
 
   automerge:
     runs-on: ubuntu-latest
