@@ -38,6 +38,16 @@ cpu_ms = 30000
 
 [observability]
 enabled = true
+# Export to the self-hosted OTLP gateway. Query strings are never recorded.
+redact_query_string = true
+
+[observability.logs]
+enabled = true
+destinations = ["otel-gateway-logs"]
+
+[observability.traces]
+enabled = true
+destinations = ["otel-gateway-traces"]
 
 [vars]
 API_AUDIENCE = "https://kawaraban.onara.boo/api"
